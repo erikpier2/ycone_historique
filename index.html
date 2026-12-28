@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>YCÔNE-Sens 2027</title>
+<title>YCÔNE-Sens Historique</title>
 
 <style>
 
@@ -222,7 +222,6 @@ select {
 </style>
 </head>
 
-
 <body>
 
 <div class="conteneur">
@@ -241,7 +240,7 @@ select {
     <!-- Le bloc contenant vos titres -->
     <div class="titles-block">    
 
-    <h1>HISTORIQUE</h1>
+    <h1>HISTORIQUE Icône</h1>
     </div>
     </header>
 
@@ -253,6 +252,7 @@ select {
 
         <select id="annee" onchange="changerAnnee()">
 
+            <option value="2027">2027</option>
             <option value="2026">2026</option>
         </select>
     </div>
@@ -306,12 +306,18 @@ function changerAnnee() {
         let mois = String(index + 1).padStart(2, "0");
 
         lien.href =
-            "historique/" + annee + "/" + mois + ".html";
+            "https://erikpier2.github.io/ycone_res_" + mois + "_" + annee + "/";
 
     });
 
 }
-
+    // Sélection automatique de l'année en cours
+    const select = document.getElementById("annee");
+    const anneeActuelle = String(new Date().getFullYear());
+        if ([...select.options].some(o => o.value === anneeActuelle)) {
+        select.value = anneeActuelle;
+    }
+    changerAnnee();
 </script>
 
 </body>
